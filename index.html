@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burrinho Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 Burrinho Inteligente</h1>
+        </header>
+        
+        <main>
+            <section class="modo-selecao">
+                <h2>Escolha o Modo de Jogo</h2>
+                <div class="botoes-modo">
+                    <button id="btnSimulacao" class="btn-modo">Modo Simulação</button>
+                    <button id="btnJogador" class="btn-modo">Modo Jogador</button>
+                </div>
+                <div class="opcoes-rodadas">
+                    <h3>Configuração de Rodadas</h3>
+                    <div class="opcoes-rodadas-controles">
+                        <label class="radio-pill"><input type="radio" name="rodadasModo" id="rodadaSemLimite" checked><span>Fim padrão</span></label>
+                        <label class="radio-pill"><input type="radio" name="rodadasModo" id="rodadaComLimite"><span>Limite de rodadas</span></label>
+                        <input type="number" id="inputLimiteRodadas" min="1" value="20" disabled placeholder="Qtd">
+                    </div>
+                </div>
+            </section>
+            
+            <section class="controles-jogo" id="controlesJogo" style="display: none;">
+                <div class="botoes-controle">
+                    <button id="btnIniciar" class="btn-principal">Iniciar Jogo</button>
+                    <button id="btnRetirarPeca" class="btn-secundario" disabled>Retirar Peça</button>
+                    <button id="btnPassar" class="btn-secundario" disabled>Passar</button>
+                </div>
+            </section>
+            
+            <section class="info-jogo" id="infoJogo" style="display: none;">
+                <div class="placar">
+                    <h3>Placar</h3>
+                    <div class="placar-jogadores">
+                        <div class="jogador" id="jogador1Box">
+                            <span class="nome-jogador">Jogador 1</span>
+                            <span class="pontos" id="pontosJogador1">0</span>
+                        </div>
+                        <div class="jogador" id="jogador2Box">
+                            <span class="nome-jogador">Jogador 2</span>
+                            <span class="pontos" id="pontosJogador2">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jogador-atual">
+                    <h3>Jogador Atual: <span id="jogadorAtual">-</span></h3>
+                </div>
+                
+                <div class="pecas-retiradas-wrapper">
+                    <div class="peca-retirada">
+                        <h3>Peça Atual</h3>
+                        <div class="peca-display" id="pecaRetirada">Nenhuma peça retirada</div>
+                    </div>
+                    <div class="peca-proxima">
+                        <h3>Próxima Peça</h3>
+                        <div class="peca-display" id="pecaProxima">Nenhuma</div>
+                    </div>
+                </div>
+                
+                <div class="opcoes-encaixe" id="opcoesEncaixe" style="display: none;">
+                    <h3>Escolha onde encaixar:</h3>
+                    <div class="botoes-encaixe">
+                        <button id="btnInicio" class="btn-encaixe">Do Início</button>
+                        <button id="btnFim" class="btn-encaixe">Do Fim</button>
+                    </div>
+                </div>
+                
+                <div class="tabuleiro">
+                    <h3>Tabuleiro</h3>
+                    <div class="tabuleiro-display" id="tabuleiroDisplay">
+                        <div id="boardTiles" class="board-tiles"></div>
+                    </div>
+                </div>
+                <div class="log-jogo">
+                    <h3>Log do Jogo</h3>
+                    <div class="log-tabela-wrap">
+                        <table class="log-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Rodada</th>
+                                    <th>Jogador</th>
+                                    <th>Peça Jogada</th>
+                                    <th>Direção</th>
+                                    <th>Pontos</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="info-extra">
+                    <div class="pecas-info">
+                        <span>Peças disponíveis: <span id="pecasDisponiveis">28</span></span>
+                        <span>Peças retiradas: <span id="pecasRetiradas">0</span></span>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="mensagens">
+                <div class="mensagem" id="mensagemJogo"></div>
+            </section>
+            <section class="resultado" id="resultadoJogo" style="display: none;">
+                <div class="resultado-conteudo">
+                    <h3 id="tituloResultado">Resultado</h3>
+                    <p id="detalheResultado"></p>
+                    <div class="resultado-destaques">
+                        <span id="badgeJog1" class="badge-player">Jogador 1</span>
+                        <span id="badgeJog2" class="badge-player">Jogador 2</span>
+                    </div>
+                    <div class="opcoes-rodadas fim">
+                        <h4>Novo Jogo - Configuração de Rodadas</h4>
+                        <div class="opcoes-rodadas-controles">
+                            <label class="radio-pill"><input type="radio" name="rodadasModoFim" id="rodadaSemLimiteFim" checked><span>Fim padrão</span></label>
+                            <label class="radio-pill"><input type="radio" name="rodadasModoFim" id="rodadaComLimiteFim"><span>Limite</span></label>
+                            <input type="number" id="inputLimiteRodadasFim" min="1" value="20" disabled placeholder="Qtd">
+                        </div>
+                    </div>
+                    <button id="btnNovoJogo" class="btn-principal">Novo Jogo</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="classes.js"></script>
+    <script src="burrinho-inteligente.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
